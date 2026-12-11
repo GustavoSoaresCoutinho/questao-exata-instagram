@@ -1,0 +1,62 @@
+name: Publicar no Instagram
+
+# Duas tentativas por dia (horário de Brasília). O postador ainda sorteia um atraso
+# de até 80 minutos, então o horário real varia todo dia.
+on:
+  schedule:
+    - cron: "17 14 * * *"   # por volta das 11h17 em Brasília
+    - cron: "13 21 * * *"   # por volta das 18h13 em Brasília
+  workflow_dispatch: {}     # botão "Run workflow" para publicar na hora (sem atraso)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  postar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar o gerador de imagens
+        run: pip install "pillow>=10,<13" "cryptography>=42"
+
+      - name: Escolher a questão e gerar as imagens
+        id: prep
+        env:
+          SEM_ATRASO: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+        run: python postador.py preparar
+
+      - name: Guardar as imagens na internet (para a Meta buscar)
+        id: up
+        if: steps.prep.outputs.tem_post == 'true'
+        run: |
+          git config user.name "postador-questao-exata"
+          git config user.email "actions@users.noreply.github.com"
+          git add posts registro/pendente.json
+          git commit -m "Imagens do próximo post"
+          git pull --rebase
+          git push
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Publicar pela API oficial do Instagram
+        if: steps.prep.outputs.tem_post == 'true'
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python postador.py publicar "https://raw.githubusercontent.com/${{ github.repository }}/${{ steps.up.outputs.sha }}"
+
+      - name: Anotar no registro o que saiu
+        if: always() && steps.prep.outputs.tem_post == 'true'
+        run: |
+          git add -A registro
+          git diff --cached --quiet || git commit -m "Registro de publicação"
+          git pull --rebase
+          git push

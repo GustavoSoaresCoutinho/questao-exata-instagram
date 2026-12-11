@@ -1,0 +1,19 @@
+name: Testar conexão com o Instagram
+
+# Só confere se o token funciona e mostra a conta conectada. Não publica nada.
+on:
+  workflow_dispatch: {}
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "pillow>=10,<13" "cryptography>=42"
+      - name: Testar
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python postador.py testar

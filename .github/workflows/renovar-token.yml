@@ -1,0 +1,37 @@
+name: Renovar o token do Instagram
+
+# O token do Instagram vale 60 dias. Toda segunda-feira o postador pede um novo à Meta
+# e guarda CRIPTOGRAFADO em registro/token.enc. Você não precisa fazer nada.
+on:
+  schedule:
+    - cron: "41 12 * * 1"   # segunda-feira, por volta das 9h41 em Brasília
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  renovar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "pillow>=10,<13" "cryptography>=42"
+      - name: Renovar
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python postador.py renovar
+      - name: Guardar o token novo (criptografado)
+        run: |
+          git config user.name "postador-questao-exata"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A registro/token.enc registro/token-info.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Token renovado (criptografado)"
+          git pull --rebase
+          git push

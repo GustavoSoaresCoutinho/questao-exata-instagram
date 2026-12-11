@@ -1,0 +1,55 @@
+[
+  {
+    "exemplo": true,
+    "codigo": "DT-0000",
+    "materia": "Direito Tributário",
+    "assunto": "Obrigação tributária",
+    "banca": "FGV",
+    "ano": 2024,
+    "orgao": "EXEMPLO",
+    "cargo": "Auditor Fiscal",
+    "tipo": "multipla",
+    "enunciado": "QUESTÃO DE EXEMPLO (não é publicada). Segundo o Código Tributário Nacional, a obrigação tributária principal surge com a ocorrência do fato gerador e tem por objeto:",
+    "alternativas": {
+      "A": "as prestações, positivas ou negativas, nela previstas no interesse da arrecadação.",
+      "B": "o pagamento de tributo ou penalidade pecuniária.",
+      "C": "apenas o pagamento de multas por descumprimento de deveres instrumentais.",
+      "D": "a emissão de documentos fiscais pelo contribuinte.",
+      "E": "a inscrição do sujeito passivo no cadastro do fisco."
+    },
+    "gabarito": "B"
+  },
+  {
+    "exemplo": true,
+    "codigo": "CG-0000",
+    "materia": "Contabilidade Geral",
+    "assunto": "Princípios contábeis",
+    "banca": "CEBRASPE",
+    "ano": 2025,
+    "orgao": "EXEMPLO",
+    "cargo": "Auditor Fiscal",
+    "tipo": "certo_errado",
+    "enunciado": "QUESTÃO DE EXEMPLO (não é publicada). Pelo regime de competência, as receitas e as despesas devem ser incluídas na apuração do resultado do período em que ocorrerem, independentemente de recebimento ou pagamento.",
+    "gabarito": "C"
+  },
+  {
+    "exemplo": true,
+    "codigo": "DA-0000",
+    "materia": "Direito Administrativo",
+    "assunto": "Atos administrativos",
+    "banca": "FCC",
+    "ano": 2023,
+    "orgao": "EXEMPLO",
+    "cargo": "Auditor Fiscal da Receita Estadual",
+    "tipo": "multipla",
+    "enunciado": "QUESTÃO DE EXEMPLO (não é publicada), com texto longo para testar a divisão em mais de uma imagem. Determinado servidor público, no exercício de suas funções, praticou ato administrativo que, embora formalmente perfeito, foi editado com finalidade diversa daquela prevista, explícita ou implicitamente, na regra de competência. Posteriormente, a autoridade superior, ao tomar conhecimento do fato por meio de representação apresentada por particular interessado, instaurou procedimento para apurar a regularidade do ato. No curso do procedimento, verificou-se que o ato produziu efeitos favoráveis a terceiros de boa-fé, que já haviam realizado investimentos significativos com base na situação jurídica criada. Considerando a disciplina doutrinária e legal dos atos administrativos, em especial os elementos do ato, as hipóteses de invalidação e os limites impostos pela segurança jurídica e pela proteção da confiança legítima, é correto afirmar que o ato descrito:",
+    "alternativas": {
+      "A": "apresenta vício de forma, sanável mediante convalidação pela própria autoridade que o praticou, desde que não haja prejuízo a terceiros.",
+      "B": "apresenta desvio de finalidade, vício insanável, mas a anulação deve observar o prazo decadencial e a eventual boa-fé dos destinatários.",
+      "C": "é válido, pois a finalidade é elemento discricionário e não se sujeita ao controle de legalidade.",
+      "D": "pode ser revogado a qualquer tempo, por motivo de conveniência e oportunidade, sem qualquer limite temporal.",
+      "E": "é inexistente, razão pela qual não produz efeitos nem mesmo em relação a terceiros de boa-fé."
+    },
+    "gabarito": "B"
+  }
+]
