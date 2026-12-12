@@ -51,5 +51,102 @@
       "E": "é inexistente, razão pela qual não produz efeitos nem mesmo em relação a terceiros de boa-fé."
     },
     "gabarito": "B"
+  },
+  {
+    "codigo": "DT-0050",
+    "materia": "Direito Tributário",
+    "assunto": "Princípios Tributários",
+    "banca": "CEBRASPE",
+    "ano": 2026,
+    "orgao": "TELEBRAS",
+    "tipo": "certo_errado",
+    "enunciado": "Julgue o item seguinte, acerca dos princípios e das regras constitucionais tributários.\n\nDe acordo com o princípio da irretroatividade tributária, uma lei não pode aumentar ou instituir tributo no mesmo ano de sua edição.",
+    "fonte": "questaoexata.com.br",
+    "cargo": "Contador"
+  },
+  {
+    "codigo": "CG-0111",
+    "materia": "Contabilidade Geral",
+    "assunto": "Patrimônio e Situações Patrimoniais",
+    "banca": "CEBRASPE",
+    "ano": 2026,
+    "orgao": "SEPLAG-AL",
+    "tipo": "certo_errado",
+    "enunciado": "A propósito do patrimônio como objeto da contabilidade, julgue o item a seguir.\n\nDiz-se que a entidade apresenta passivo a descoberto quando o saldo do seu patrimônio líquido é devedor.",
+    "fonte": "questaoexata.com.br"
+  },
+  {
+    "codigo": "DT-0100",
+    "materia": "Direito Tributário",
+    "assunto": "Princípios Tributários",
+    "banca": "CEBRASPE",
+    "ano": 2026,
+    "orgao": "TELEBRAS",
+    "tipo": "certo_errado",
+    "enunciado": "À luz dos princípios da tributação e da teoria das finanças públicas, julgue o item que se segue.\n\nA progressividade extrafiscal do imposto sobre a propriedade predial e territorial urbana (IPTU) não é admitida no ordenamento constitucional brasileiro.",
+    "fonte": "questaoexata.com.br"
+  },
+  {
+    "codigo": "CG-0124",
+    "materia": "Contabilidade Geral",
+    "assunto": "Plano de Contas",
+    "banca": "CEBRASPE",
+    "ano": 2026,
+    "orgao": "TCE-MG",
+    "cargo": "Analista de Controle Externo – Ciências Contábeis",
+    "tipo": "multipla",
+    "enunciado": "O plano de contas é parte integrante da escrituração contábil da entidade. Acerca desse tema, julgue os itens a seguir.\n\nI Quanto maior o detalhamento desejado pela administração, maior será o número de contas que comporá o plano de contas.\nII A descrição e a finalidade de cada conta são indispensáveis ao plano de contas.\nIII O plano de contas é formado por um conjunto de contas organizadas em níveis e hierarquias, o que permite a classificação e o registro das operações financeiras e patrimoniais de uma entidade.\n\nAssinale a opção correta.",
+    "alternativas": {
+      "A": "Apenas o item I está certo.",
+      "B": "Apenas o item II está certo.",
+      "C": "Apenas os itens I e II estão certos.",
+      "D": "Apenas os itens II e III estão certos.",
+      "E": "Todos os itens estão certos."
+    },
+    "fonte": "questaoexata.com.br"
+  },
+  {
+    "codigo": "DT-0049",
+    "materia": "Direito Tributário",
+    "assunto": "Princípios Tributários",
+    "banca": "CEBRASPE",
+    "ano": 2026,
+    "orgao": "TELEBRAS",
+    "tipo": "certo_errado",
+    "enunciado": "À luz dos princípios da tributação e da teoria das finanças públicas, julgue o item que se segue.\n\nA progressividade tributária somente é compatível com tributos pessoais ou subjetivos, sendo vedada sua aplicação aos tributos reais ou objetivos.",
+    "fonte": "questaoexata.com.br"
+  },
+  {
+    "codigo": "CG-0214",
+    "materia": "Contabilidade Geral",
+    "assunto": "Atos e Fatos Administrativos",
+    "banca": "CEBRASPE",
+    "ano": 2026,
+    "orgao": "UNEAL",
+    "tipo": "certo_errado",
+    "enunciado": "O lançamento a débito de móveis e utensílios e a crédito de caixa, por reduzir a capacidade de pagamento da entidade, expressa um fato administrativo modificativo diminutivo.",
+    "fonte": "questaoexata.com.br"
+  },
+  {
+    "codigo": "CG-0110",
+    "materia": "Contabilidade Geral",
+    "assunto": "Patrimônio e Situações Patrimoniais",
+    "banca": "CEBRASPE",
+    "ano": 2026,
+    "orgao": "UNEAL",
+    "tipo": "certo_errado",
+    "enunciado": "Relativamente ao patrimônio contábil de uma empresa estatal não dependente, julgue o item seguinte.\n\nSe uma entidade apresenta ativos totais de R$ 1,5 milhão e passivo de R$ 1,75 milhão, então, nessas condições, sua situação patrimonial verificada é de passivo a descoberto.",
+    "fonte": "questaoexata.com.br"
+  },
+  {
+    "codigo": "CG-0213",
+    "materia": "Contabilidade Geral",
+    "assunto": "Atos e Fatos Administrativos",
+    "banca": "CEBRASPE",
+    "ano": 2026,
+    "orgao": "UNEAL",
+    "tipo": "certo_errado",
+    "enunciado": "Se, para melhor evidenciar a situação patrimonial de uma entidade, o contador escriturou uma perda estimada com créditos de liquidação duvidosa, conforme estimativa da área responsável, então, no respectivo lançamento, o contador expressou um fato contábil modificativo diminutivo.",
+    "fonte": "questaoexata.com.br"
   }
 ]

@@ -140,46 +140,47 @@ def altura_linha(f):
 # ----------------------------------------------------------------- desenho
 
 class Tela:
+    """Quadro no visual da marca: degradê roxo-azul com grade leve, igual aos posts do perfil."""
+
     def __init__(self, cfg):
         self.cfg = cfg
         c = cfg["cores"]
-        self.cor = {k: hex_rgb(v) for k, v in c.items()}
-        self.img = Image.new("RGB", (LARGURA, ALTURA), self.cor["fundo"])
+        self.cor = {k: hex_rgb(v) for k, v in c.items() if isinstance(v, str) and v.startswith("#")}
+        self.img = fundo_marca(self.cor)
+        self.d = ImageDraw.Draw(self.img)
+
+    def translucido(self, caixa, raio, preenchimento, contorno=None, largura=2):
+        camada = Image.new("RGBA", self.img.size, (0, 0, 0, 0))
+        ImageDraw.Draw(camada).rounded_rectangle(caixa, radius=raio, fill=preenchimento,
+                                                 outline=contorno, width=largura)
+        self.img.alpha_composite(camada)
         self.d = ImageDraw.Draw(self.img)
 
     def cabecalho(self, codigo, pagina, total):
         d, cor = self.d, self.cor
-        marca = self.cfg.get("nome_marca", "QUESTÃO EXATA")
-        partes = marca.split(" ", 1)
-        f = fonte("extra", 40)
-        x, y = MARGEM, 64
-        # selo quadrado com check
-        d.rounded_rectangle((x, y - 4, x + 52, y + 48), radius=12, fill=cor["destaque"])
-        d.line((x + 13, y + 23, x + 23, y + 34), fill=cor["destaque_texto"], width=7)
-        d.line((x + 23, y + 34, x + 40, y + 12), fill=cor["destaque_texto"], width=7)
-        x += 70
-        d.text((x, y), partes[0], font=f, fill=cor["texto"])
-        if len(partes) > 1:
-            x += f.getlength(partes[0] + " ")
-            d.text((x, y), partes[1], font=f, fill=cor["destaque"])
+        x, y = MARGEM, 60
+        logo_marca(self.img, x, y, 56)
+        self.d = d = ImageDraw.Draw(self.img)
+        f = fonte("negrito", 34)
+        d.text((x + 74, y + 8), self.cfg.get("nome_exibicao", "Questão Exata"), font=f, fill=cor["texto"])
         if codigo:
-            fc = fonte("semi", 30)
+            fc = fonte("semi", 28)
             w = fc.getlength(codigo) + 44
             x2 = LARGURA - MARGEM - w
-            d.rounded_rectangle((x2, y - 2, LARGURA - MARGEM, y + 50), radius=26,
-                                outline=cor["destaque"], width=3)
-            d.text((x2 + 22, y + 7), codigo, font=fc, fill=cor["destaque"])
+            self.translucido((x2, y + 2, LARGURA - MARGEM, y + 54), 26, (255, 255, 255, 38),
+                             (255, 255, 255, 110), 2)
+            self.d.text((x2 + 22, y + 11), codigo, font=fc, fill=cor["texto"])
         if total > 1:
             fp = fonte("medio", 24)
             t = f"{pagina}/{total}"
-            d.text((LARGURA - MARGEM - fp.getlength(t), ALTURA - 76), t, font=fp, fill=cor["texto_suave"])
+            self.d.text((LARGURA / 2 - fp.getlength(t) / 2, ALTURA - 82), t, font=fp, fill=cor["texto_suave"])
 
     def etiquetas(self, q, y):
-        d, cor = self.d, self.cor
+        cor = self.cor
         info = " · ".join(str(v) for v in [q.get("banca"), q.get("ano"), q.get("orgao"), q.get("cargo")] if v)
         f = fonte("medio", 28)
         for linha in quebrar(info, f, LARGURA - 2 * MARGEM)[:2]:
-            d.text((MARGEM, y), linha, font=f, fill=cor["texto_suave"])
+            self.d.text((MARGEM, y), linha, font=f, fill=cor["texto_suave"])
             y += 40
         materia = q.get("materia", "")
         assunto = q.get("assunto", "")
@@ -190,21 +191,35 @@ class Tela:
             alt = 26 + 40 * len(linhas)
             larg = max(fm.getlength(l) for l in linhas) + 48
             y += 8
-            d.rounded_rectangle((MARGEM, y, MARGEM + larg, y + alt), radius=18, fill=cor["painel"],
-                                outline=cor["borda"], width=2)
+            self.translucido((MARGEM, y, MARGEM + larg, y + alt), 18, (255, 255, 255, 34),
+                             (255, 255, 255, 90), 2)
             yy = y + 13
             for l in linhas:
-                d.text((MARGEM + 24, yy), l, font=fm, fill=cor["destaque"])
+                self.d.text((MARGEM + 24, yy), l, font=fm, fill=cor["destaque"])
                 yy += 40
             y += alt
         return y + 30
 
     def rodape(self, texto):
-        d, cor = self.d, self.cor
-        f = fonte("semi", 28)
-        y = ALTURA - 120
-        d.line((MARGEM, y, LARGURA - MARGEM, y), fill=cor["borda"], width=2)
-        d.text((MARGEM, y + 34), texto, font=f, fill=cor["texto_suave"])
+        """Rodapé como nos posts: @perfil à esquerda e a pílula clara à direita."""
+        cor = self.cor
+        y = ALTURA - 104
+        self.d.text((MARGEM, y + 14), self.cfg.get("perfil", "@questaoexata"), font=fonte("medio", 26),
+                    fill=cor["texto_suave"])
+        fp = fonte("semi", 28)
+        w = fp.getlength(texto) + 56
+        x2 = LARGURA - MARGEM - w
+        self.translucido((x2, y, LARGURA - MARGEM, y + 58), 29, (236, 238, 248, 235))
+        self.d.text((x2 + 28, y + 13), texto, font=fp, fill=cor["destaque_texto"])
+
+    def pilula_site(self, y):
+        cor = self.cor
+        site = self.cfg.get("site", "questaoexata.com.br")
+        fp = fonte("negrito", 36)
+        w = fp.getlength(site) + 80
+        x = LARGURA / 2 - w / 2
+        self.translucido((x, y, x + w, y + 76), 38, cor["pilula"] + (255,), (255, 255, 255, 140), 2)
+        self.d.text((x + 40, y + 17), site, font=fp, fill=(255, 255, 255))
 
     def bloco_texto(self, linhas, f, y, cor_txt=None):
         for l in linhas:
@@ -215,7 +230,68 @@ class Tela:
 
     def salvar(self, caminho):
         os.makedirs(os.path.dirname(caminho), exist_ok=True)
-        self.img.save(caminho, "JPEG", quality=92, optimize=True, progressive=False)
+        self.img.convert("RGB").save(caminho, "JPEG", quality=93, optimize=True, progressive=False)
+
+
+_fundo_cache = {}
+
+
+def fundo_marca(cor):
+    """Degradê diagonal roxo -> azul, brilho rosado embaixo e grade bem leve (cache por cores)."""
+    chave = (cor["grad_inicio"], cor["grad_fim"], cor["brilho"])
+    if chave not in _fundo_cache:
+        w, h = LARGURA, ALTURA
+        pequeno = Image.new("RGB", (w // 6, h // 6))
+        px = pequeno.load()
+        a, b, g = cor["grad_inicio"], cor["grad_fim"], cor["brilho"]
+        pw, ph = pequeno.size
+        for j in range(ph):
+            for i in range(pw):
+                t = min(1.0, max(0.0, (i / pw) * 0.55 + (j / ph) * 0.45))
+                r = [a[k] + (b[k] - a[k]) * t for k in range(3)]
+                dx, dy = i / pw - 0.05, j / ph - 0.95
+                gl = max(0.0, 1 - (dx * dx + dy * dy) ** 0.5 / 0.75) ** 2 * 0.55
+                px[i, j] = tuple(int(r[k] + (g[k] - r[k]) * gl) for k in range(3))
+        base = pequeno.resize((w, h), Image.BICUBIC).convert("RGBA")
+        grade = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        dg = ImageDraw.Draw(grade)
+        for x in range(0, w, 54):
+            dg.line((x, 0, x, h), fill=(255, 255, 255, 13), width=1)
+        for y in range(0, h, 54):
+            dg.line((0, y, w, y), fill=(255, 255, 255, 13), width=1)
+        base.alpha_composite(grade)
+        _fundo_cache[chave] = base
+    return _fundo_cache[chave].copy()
+
+
+def logo_marca(img, x, y, lado):
+    """Selo da marca: quadrado arredondado azul com a estrela de quatro pontas branca."""
+    esc = 4
+    L = lado * esc
+    selo = Image.new("RGBA", (L, L), (0, 0, 0, 0))
+    grad = Image.new("RGBA", (L, L))
+    gp = grad.load()
+    c1, c2 = (124, 92, 255), (34, 200, 255)
+    for j in range(L):
+        for i in range(0, L):
+            t = (i + j) / (2 * L)
+            gp[i, j] = tuple(int(c1[k] + (c2[k] - c1[k]) * t) for k in range(3)) + (255,)
+    mascara = Image.new("L", (L, L), 0)
+    ImageDraw.Draw(mascara).rounded_rectangle((0, 0, L - 1, L - 1), radius=int(L * 0.24), fill=255)
+    selo.paste(grad, (0, 0), mascara)
+    ds = ImageDraw.Draw(selo)
+    cx = cy = L / 2
+    R, r = L * 0.32, L * 0.075
+    import math
+    estrela = []
+    for k in range(200):
+        t = math.pi * 2 * k / 200
+        c, s_ = math.cos(t), math.sin(t)
+        estrela.append((cx + R * (c ** 3 if c >= 0 else -((-c) ** 3)) * 1.0 + r * c,
+                        cy + R * (s_ ** 3 if s_ >= 0 else -((-s_) ** 3)) * 1.0 + r * s_))
+    ds.polygon(estrela, fill=(255, 255, 255, 255))
+    selo = selo.resize((lado, lado), Image.LANCZOS)
+    img.alpha_composite(selo, (int(x), int(y)))
 
 
 def alternativas_da(q):
@@ -242,9 +318,13 @@ def medir_alternativas(alts, f, largura):
 def desenhar_alternativas(tela, blocos, f, y):
     d, cor = tela.d, tela.cor
     for letra, linhas, h in blocos:
-        d.ellipse((MARGEM, y, MARGEM + 58, y + 58), outline=cor["destaque"], width=3)
+        camada = Image.new("RGBA", tela.img.size, (0, 0, 0, 0))
+        ImageDraw.Draw(camada).ellipse((MARGEM, y, MARGEM + 58, y + 58), fill=(255, 255, 255, 40),
+                                       outline=(255, 255, 255, 150), width=2)
+        tela.img.alpha_composite(camada)
+        tela.d = d = ImageDraw.Draw(tela.img)
         fl = fonte("negrito", 28)
-        d.text((MARGEM + 29 - fl.getlength(letra) / 2, y + 12), letra, font=fl, fill=cor["destaque"])
+        d.text((MARGEM + 29 - fl.getlength(letra) / 2, y + 12), letra, font=fl, fill=cor["texto"])
         yy = y + max(0, (58 - altura_linha(f)) // 2) if len(linhas) == 1 else y
         for l in linhas:
             d.text((MARGEM + 84, yy), l, font=f, fill=cor["texto"])
@@ -259,8 +339,8 @@ def desenhar_certo_errado(tela, y):
     larg = (LARGURA - 2 * MARGEM - 32) // 2
     for i, t in enumerate(["CERTO", "ERRADO"]):
         x = MARGEM + i * (larg + 32)
-        d.rounded_rectangle((x, y, x + larg, y + 100), radius=24, outline=cor["destaque"], width=4)
-        d.text((x + larg / 2 - f.getlength(t) / 2, y + 26), t, font=f, fill=cor["destaque"])
+        tela.translucido((x, y, x + larg, y + 100), 24, (255, 255, 255, 36), (255, 255, 255, 150), 3)
+        tela.d.text((x + larg / 2 - f.getlength(t) / 2, y + 26), t, font=f, fill=cor["texto"])
     return y + 100
 
 
@@ -394,27 +474,25 @@ def gerar_slides(q, cfg, pasta):
 
 
 def desenhar_chamada(t, q, cfg):
-    d, cor = t.d, t.cor
-    y = 380
-    f1 = fonte("extra", 84)
-    for l in quebrar("Qual é a sua resposta?", f1, LARGURA - 2 * MARGEM):
-        d.text((MARGEM, y), l, font=f1, fill=cor["texto"])
-        y += 104
-    y += 30
+    cor = t.cor
+    y = 330
+    f1 = fonte("extra", 92)
+    for i, l in enumerate(quebrar("Qual é a sua resposta?", f1, LARGURA - 2 * MARGEM)):
+        t.d.text((MARGEM, y), l, font=f1, fill=cor["destaque"] if i else cor["texto"])
+        y += 110
+    y += 24
     pede = "Comente a alternativa que você marcaria." if alternativas_da(q) else "Comente: CERTO ou ERRADO?"
     f2 = fonte("medio", 40)
     for l in quebrar(pede, f2, LARGURA - 2 * MARGEM):
-        d.text((MARGEM, y), l, font=f2, fill=cor["texto_suave"])
+        t.d.text((MARGEM, y), l, font=f2, fill=cor["texto_suave"])
         y += 56
-    y += 70
-    caixa_h = 260
-    d.rounded_rectangle((MARGEM, y, LARGURA - MARGEM, y + caixa_h), radius=32, fill=cor["painel"],
-                        outline=cor["destaque"], width=3)
-    d.text((MARGEM + 44, y + 40), "Gabarito comentado na", font=fonte("medio", 36), fill=cor["texto"])
-    d.text((MARGEM + 44, y + 88), "Lupa do Fiscal", font=fonte("extra", 56), fill=cor["destaque"])
-    d.text((MARGEM + 44, y + 170), cfg.get("site", "questaoexata.com.br"), font=fonte("semi", 40),
-           fill=cor["texto"])
-    t.rodape("Link na bio  ·  salve para revisar depois")
+    y += 60
+    caixa_h = 210
+    t.translucido((MARGEM, y, LARGURA - MARGEM, y + caixa_h), 32, (255, 255, 255, 34), (255, 255, 255, 110), 2)
+    t.d.text((MARGEM + 44, y + 40), "Gabarito comentado na", font=fonte("medio", 36), fill=cor["texto"])
+    t.d.text((MARGEM + 44, y + 92), "Lupa do Fiscal", font=fonte("extra", 64), fill=cor["destaque"])
+    t.pilula_site(y + caixa_h + 56)
+    t.rodape("Link na bio")
 
 
 def desenhar_gabarito(t, q):

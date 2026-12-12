@@ -9,13 +9,15 @@
   "nome_marca": "QUESTÃO EXATA",
   "mostrar_gabarito_no_carrossel": false,
   "cores": {
-    "fundo": "#0B0F14",
-    "painel": "#141A22",
-    "borda": "#243041",
-    "texto": "#E8EDF3",
-    "texto_suave": "#9AA7B6",
-    "destaque": "#2EE59D",
-    "destaque_texto": "#06140E"
+    "_explicacao": "Visual igual aos posts do perfil: degradê roxo para azul.",
+    "grad_inicio": "#4B2FB8",
+    "grad_fim": "#2C8FEA",
+    "brilho": "#A23BB0",
+    "texto": "#FFFFFF",
+    "texto_suave": "#D9DEFA",
+    "destaque": "#8FDCFF",
+    "destaque_texto": "#151A4A",
+    "pilula": "#14183F"
   },
   "hashtags_fixas": [
     "#questaoexata",
@@ -71,5 +73,7 @@
   ],
   "max_hashtags": 8,
   "versao_api": "",
-  "ig_user_id": "17841471336876634"
+  "ig_user_id": "17841471336876634",
+  "nome_exibicao": "Questão Exata",
+  "perfil": "@questaoexata"
 }
