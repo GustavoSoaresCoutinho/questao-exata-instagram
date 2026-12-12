@@ -509,8 +509,23 @@ def _mascarar(valor):
         print(f"::add-mask::{valor}")
 
 
+def _limpar_token(valor):
+    # Tira espaços, quebras de linha e aspas que às vezes vêm junto ao colar.
+    v = re.sub(r"\s+", "", valor or "")
+    return v.strip("\"'")
+
+
+def formato_token(tk):
+    # Diz só o tipo do token, sem mostrar o valor.
+    if tk.startswith("IG"):
+        return "login do Instagram (começa com IG)"
+    if tk.startswith("EAA"):
+        return "token do Facebook (começa com EAA)"
+    return f"formato desconhecido ({len(tk)} caracteres)"
+
+
 def obter_token():
-    segredo = os.environ.get("IG_ACCESS_TOKEN", "").strip()
+    segredo = _limpar_token(os.environ.get("IG_ACCESS_TOKEN", ""))
     if not segredo:
         raise SystemExit("Falta o segredo IG_ACCESS_TOKEN no GitHub (Settings > Secrets and variables > Actions).")
     if os.path.exists(CAMINHO_TOKEN):
@@ -528,7 +543,7 @@ def obter_token():
 
 def guardar_token(tk, expira_em_segundos, cfg):
     from cryptography.fernet import Fernet
-    segredo = os.environ["IG_ACCESS_TOKEN"].strip()
+    segredo = _limpar_token(os.environ["IG_ACCESS_TOKEN"])
     with open(CAMINHO_TOKEN, "wb") as f:
         f.write(Fernet(_chave(segredo)).encrypt(tk.encode()) + b"\n")
     h = agora(cfg)
@@ -592,6 +607,8 @@ def esperar_container(cid, tk, cfg):
 def cmd_testar():
     cfg = config()
     tk = obter_token()
+    _mascarar(tk)
+    print("Tipo do token:", formato_token(tk), "| tamanho:", len(tk))
     conta = api("GET", "me", {"fields": "user_id,username,name,account_type,followers_count,media_count",
                               "access_token": tk}, cfg)
     ig = str(conta.get("user_id", ""))
