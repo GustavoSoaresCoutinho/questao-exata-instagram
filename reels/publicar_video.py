@@ -25,6 +25,7 @@ def main():
     url = f"{base}/{ped['video']}"
     lim = P.api("GET", f"{ig}/content_publishing_limit", {"fields": "quota_usage,config", "access_token": tk}, cfg)
     print("limite:", json.dumps(lim))
+    open("registro/videos-limite.json", "w").write(json.dumps(lim))
     reg_path = "registro/videos-publicados.json"
     reg = json.load(open(reg_path, encoding="utf-8")) if os.path.exists(reg_path) else []
     for tipo in ped["publicar_como"]:
@@ -43,4 +44,11 @@ def main():
         os.makedirs("registro", exist_ok=True)
         json.dump(reg, open(reg_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
-main()
+try:
+    main()
+except BaseException as e:
+    import traceback
+    os.makedirs("registro", exist_ok=True)
+    with open("registro/videos-erro.txt", "a", encoding="utf-8") as f:
+        f.write(time.strftime("%Y-%m-%dT%H:%M:%SZ ", time.gmtime()) + repr(e) + "\n" + traceback.format_exc() + "\n")
+    raise
