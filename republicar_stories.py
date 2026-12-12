@@ -70,7 +70,7 @@ def main(url_base, teste=False):
             reg.pop(dia, None)
         P.gravar_json(REG, reg)
         print(f"Publicado: {arq} (id {r.get('id')})")
-        time.sleep(15)
+        time.sleep(40)  # ritmo calmo, para a Meta não ver como atividade incomum
     print(f"Hoje: {len(feitos_hoje)} de {len(lista)} publicados.")
 
 
