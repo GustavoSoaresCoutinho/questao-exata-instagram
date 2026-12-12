@@ -1,0 +1,49 @@
+name: Republicar stories todo dia
+
+# Todo dia, logo depois que os stories do dia anterior saem (por volta das 12h45
+# em Brasília), publica de novo os 49 stories dos destaques, na ordem dos destaques.
+# As rodadas das 15h45 e 19h45 só terminam o que faltar (nunca repetem um story no dia).
+# Para desligar: troque "ativo" para false em stories-destaques/diario.json,
+# ou desative este workflow na aba Actions.
+on:
+  schedule:
+    - cron: "40 15 * * *"   # por volta das 12h40 em Brasília
+    - cron: "45 18 * * *"   # retomada (15h45), se faltar algo
+    - cron: "45 22 * * *"   # retomada (19h45), se faltar algo
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "teste (só confere, não publica) ou publicar"
+        default: "teste"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  republicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "pillow>=10,<13" "cryptography>=42"
+      - name: Republicar os stories
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          MODO: ${{ github.event_name == 'workflow_dispatch' && inputs.modo || 'publicar' }}
+        run: python republicar_stories.py "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}" "$MODO"
+      - name: Anotar o que saiu
+        if: always()
+        run: |
+          git config user.name "postador-questao-exata"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A registro
+          git diff --cached --quiet || git commit -m "Registro dos stories diários"
+          git pull --rebase
+          git push
