@@ -1,6 +1,6 @@
 {
   "_explicacao": "Republica todo dia estes 49 stories, na ordem dos destaques, logo depois que os do dia anterior saem (por volta das 12h45 em Brasília). Para desligar, troque ativo para false.",
-  "ativo": true,
+  "ativo": false,
   "comecar_em": "2026-12-13",
   "stories": [
     "1-por-dentro-v2-01.jpg",
