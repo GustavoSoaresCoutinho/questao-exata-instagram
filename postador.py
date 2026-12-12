@@ -475,7 +475,12 @@ def legenda(q, cfg, indice):
 
 def api(metodo, caminho, params, cfg, sem_versao=False):
     versao = "" if sem_versao else (cfg.get("versao_api") or "")
-    base = "https://graph.instagram.com/" + (versao + "/" if versao else "")
+    if _eh_token_facebook(params.get("access_token", "")):
+        # Token do Login Unificado (token de usuário do sistema, começa com EAA): API do Facebook.
+        versao = versao or "v21.0"
+        base = "https://graph.facebook.com/" + versao + "/"
+    else:
+        base = "https://graph.instagram.com/" + (versao + "/" if versao else "")
     dados = urllib.parse.urlencode(params).encode()
     url = base + caminho
     if metodo == "GET":
@@ -513,6 +518,14 @@ def _limpar_token(valor):
     # Tira espaços, quebras de linha e aspas que às vezes vêm junto ao colar.
     v = re.sub(r"\s+", "", valor or "")
     return v.strip("\"'")
+
+
+def _eh_token_facebook(tk):
+    return str(tk or "").startswith("EAA")
+
+
+def id_conta_fixo(cfg):
+    return (os.environ.get("IG_USER_ID", "").strip() or str(cfg.get("ig_user_id") or "").strip())
 
 
 def formato_token(tk):
@@ -556,8 +569,8 @@ def guardar_token(tk, expira_em_segundos, cfg):
 def segredos():
     cfg = config()
     tk = obter_token()
-    ig = os.environ.get("IG_USER_ID", "").strip()
-    if not ig:
+    ig = id_conta_fixo(cfg)
+    if not ig and not _eh_token_facebook(tk):
         ig = str(api("GET", "me", {"fields": "user_id", "access_token": tk}, cfg).get("user_id", ""))
     if not ig:
         raise SystemExit("Não consegui descobrir o ID da conta do Instagram com esse token.")
@@ -567,6 +580,9 @@ def segredos():
 def cmd_renovar():
     cfg = config()
     tk = obter_token()
+    if _eh_token_facebook(tk):
+        print("Este token (usuário do sistema da Meta) não vence; não precisa renovar.")
+        return
     info = ler_json(CAMINHO_TOKEN_INFO, {}) or {}
     if info.get("renovado_em"):
         desde = agora(cfg) - datetime.fromisoformat(info["renovado_em"])
@@ -609,16 +625,25 @@ def cmd_testar():
     tk = obter_token()
     _mascarar(tk)
     print("Tipo do token:", formato_token(tk), "| tamanho:", len(tk))
-    conta = api("GET", "me", {"fields": "user_id,username,name,account_type,followers_count,media_count",
-                              "access_token": tk}, cfg)
-    ig = str(conta.get("user_id", ""))
+    if _eh_token_facebook(tk):
+        ig = id_conta_fixo(cfg)
+        if not ig:
+            raise SystemExit("Falta o ID da conta do Instagram (ig_user_id no config.json).")
+        conta = api("GET", ig, {"fields": "username,name,followers_count,media_count", "access_token": tk}, cfg)
+        conta["account_type"] = "BUSINESS"
+    else:
+        conta = api("GET", "me", {"fields": "user_id,username,name,account_type,followers_count,media_count",
+                                  "access_token": tk}, cfg)
+        ig = str(conta.get("user_id", ""))
     print("Conta conectada:", "@" + str(conta.get("username")), "|", conta.get("name"),
           "| tipo:", conta.get("account_type"), "| seguidores:", conta.get("followers_count"),
           "| posts:", conta.get("media_count"))
     lim = api("GET", f"{ig}/content_publishing_limit", {"fields": "config,quota_usage", "access_token": tk}, cfg)
     print("Uso do limite de publicação (24 h):", json.dumps(lim.get("data", lim), ensure_ascii=False))
     info = ler_json(CAMINHO_TOKEN_INFO, {}) or {}
-    if info.get("vence_em"):
+    if _eh_token_facebook(tk):
+        print("Token de usuário do sistema: não vence.")
+    elif info.get("vence_em"):
         print("Token renovado em", info.get("renovado_em"), "e válido até", info.get("vence_em"))
     else:
         print("Token ainda não renovado pelo postador; a primeira renovação roda na próxima segunda-feira.")

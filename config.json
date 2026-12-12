@@ -1,16 +1,13 @@
 {
   "ativo": false,
   "_ativo_explicacao": "Deixe false até aprovar a primeira postagem. Com false, nada é publicado no Instagram.",
-
   "max_posts_por_dia": 2,
   "intervalo_minimo_horas": 5,
   "atraso_aleatorio_max_minutos": 80,
   "fuso_horario": "America/Sao_Paulo",
-
   "site": "questaoexata.com.br",
   "nome_marca": "QUESTÃO EXATA",
   "mostrar_gabarito_no_carrossel": false,
-
   "cores": {
     "fundo": "#0B0F14",
     "painel": "#141A22",
@@ -20,24 +17,59 @@
     "destaque": "#2EE59D",
     "destaque_texto": "#06140E"
   },
-
-  "hashtags_fixas": ["#questaoexata", "#concursopublico", "#areafiscal", "#auditorfiscal"],
+  "hashtags_fixas": [
+    "#questaoexata",
+    "#concursopublico",
+    "#areafiscal",
+    "#auditorfiscal"
+  ],
   "hashtags_por_banca": {
-    "CEBRASPE": ["#cebraspe", "#cespe"],
-    "FGV": ["#fgv", "#bancafgv"],
-    "FCC": ["#fcc", "#bancafcc"]
+    "CEBRASPE": [
+      "#cebraspe",
+      "#cespe"
+    ],
+    "FGV": [
+      "#fgv",
+      "#bancafgv"
+    ],
+    "FCC": [
+      "#fcc",
+      "#bancafcc"
+    ]
   },
   "hashtags_por_materia": {
-    "Direito Tributário": ["#direitotributario"],
-    "Contabilidade Geral": ["#contabilidade"],
-    "Direito Administrativo": ["#direitoadministrativo"],
-    "Direito Constitucional": ["#direitoconstitucional"],
-    "Língua Portuguesa": ["#portuguesparaconcursos"],
-    "Auditoria": ["#auditoria"],
-    "Legislação Tributária": ["#legislacaotributaria", "#icms"]
+    "Direito Tributário": [
+      "#direitotributario"
+    ],
+    "Contabilidade Geral": [
+      "#contabilidade"
+    ],
+    "Direito Administrativo": [
+      "#direitoadministrativo"
+    ],
+    "Direito Constitucional": [
+      "#direitoconstitucional"
+    ],
+    "Língua Portuguesa": [
+      "#portuguesparaconcursos"
+    ],
+    "Auditoria": [
+      "#auditoria"
+    ],
+    "Legislação Tributária": [
+      "#legislacaotributaria",
+      "#icms"
+    ]
   },
-  "hashtags_extras_rotativas": ["#questoesdeconcurso", "#sefaz", "#fiscal", "#estudosconcurso", "#concurseiros", "#receitaestadual"],
+  "hashtags_extras_rotativas": [
+    "#questoesdeconcurso",
+    "#sefaz",
+    "#fiscal",
+    "#estudosconcurso",
+    "#concurseiros",
+    "#receitaestadual"
+  ],
   "max_hashtags": 8,
-
-  "versao_api": ""
+  "versao_api": "",
+  "ig_user_id": "17841471336876634"
 }
