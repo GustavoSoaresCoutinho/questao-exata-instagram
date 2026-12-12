@@ -1,0 +1,37 @@
+name: Publicar stories dos destaques
+
+# Só roda pelo botão "Run workflow". Publica os 34 stories da pasta stories-destaques/
+# na ordem, um por vez, e anota o que saiu em registro/stories-publicados.json.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  stories:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "pillow>=10,<13" "cryptography>=42"
+      - name: Publicar os stories
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python publicar_stories.py "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}"
+      - name: Anotar o que saiu
+        if: always()
+        run: |
+          git config user.name "postador-questao-exata"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A registro
+          git diff --cached --quiet || git commit -m "Registro dos stories dos destaques"
+          git pull --rebase
+          git push
