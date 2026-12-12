@@ -1,10 +1,6 @@
 {
-  "video": "reels/reel-narrado-v1.mp4",
-  "legenda": "reels/legenda-reel-narrado.txt",
-  "publicar_como": [
-    "STORIES",
-    "REELS"
-  ],
-  "capa_ms": 3000,
-  "tentativa": 4
+  "video": "reels/reel-01-comentarios-v1.mp4",
+  "legenda": "reels/legenda-reel-01-comentarios.txt",
+  "publicar_como": ["STORIES", "REELS"],
+  "capa_ms": 500
 }
