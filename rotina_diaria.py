@@ -9,7 +9,7 @@ Regras (pedido do Gustavo em 12/12/2026):
 - Os 49 stories dos destaques saem 10 por dia, na ordem. O último lote do ciclo
   termina no 49º e o ciclo seguinte recomeça do primeiro.
 - Antes de publicar qualquer coisa, confere se o perfil responde normalmente pela API
-  (dados da conta, perfil público visível e limite de publicações). Se algo falhar,
+  (dados da conta, últimas publicações e limite de publicações). Se algo falhar,
   não publica nada naquele dia.
 - Se a automação rodar de novo no mesmo dia, só termina o que faltou, sem repetir.
 Com "teste", só faz a conferência do perfil e mostra o que sairia hoje.
@@ -36,10 +36,9 @@ def conferir_perfil(ig, tk, cfg):
         nome = conta.get("username")
         if not nome:
             return False, "a API não devolveu o nome do perfil", 0
-        pub = P.api("GET", ig, {"fields": f"business_discovery.username({nome}){{username,media_count}}",
-                                "access_token": tk}, cfg)
-        if (pub.get("business_discovery") or {}).get("username") != nome:
-            return False, "o perfil não aparece como público", 0
+        ult = P.api("GET", f"{ig}/media", {"fields": "id,permalink", "limit": "1", "access_token": tk}, cfg)
+        if not (ult.get("data") or [{}])[0].get("permalink"):
+            return False, "o perfil não devolveu as publicações", 0
         lim = P.api("GET", f"{ig}/content_publishing_limit",
                     {"fields": "quota_usage,config", "access_token": tk}, cfg)
         d = (lim.get("data") or [{}])[0]

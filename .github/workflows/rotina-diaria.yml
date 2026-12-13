@@ -3,7 +3,10 @@ name: Rotina diaria (1 Reel + 10 stories)
 on:
   schedule:
     - cron: "7 15 * * *"    # por volta das 12h07 em Brasília
-    - cron: "7 19 * * *"    # retomada (16h07), só termina o que faltar
+    - cron: "37 16 * * *"   # retomadas: o GitHub às vezes pula horários agendados;
+    - cron: "7 18 * * *"    # cada uma só faz o que ainda não saiu no dia
+    - cron: "7 19 * * *"
+    - cron: "7 20 * * *"
   workflow_dispatch:
     inputs:
       modo:
