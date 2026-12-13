@@ -1,0 +1,50 @@
+name: Fiscal da rotina diaria (ultima chance + aviso)
+
+on:
+  schedule:
+    - cron: "47 20 * * *"   # 17h47 em Brasília
+    - cron: "17 22 * * *"   # 19h17 em Brasília (reserva, caso o GitHub pule o horário anterior)
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "teste (não publica nem abre aviso) ou publicar"
+        default: "teste"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  fiscal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "pillow>=10,<13" "cryptography>=42"
+      - name: Ultima chance de publicar o do dia (so o que falta)
+        continue-on-error: true
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          MODO: ${{ github.event_name == 'workflow_dispatch' && inputs.modo || 'publicar' }}
+        run: python rotina_diaria.py "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}" "$MODO"
+      - name: Anotar o que saiu
+        if: always()
+        run: |
+          git config user.name "postador-questao-exata"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A registro
+          git diff --cached --quiet || git commit -m "Registro da rotina diária (fiscal)"
+          git pull --rebase
+          git push
+      - name: Conferir e avisar por e-mail se faltou algo
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MODO: ${{ github.event_name == 'workflow_dispatch' && inputs.modo || 'publicar' }}
+        run: python fiscal_rotina.py "$MODO"
