@@ -1,0 +1,14 @@
+{
+  "proximo_story": 0,
+  "proximo_reel_story": 0,
+  "dias": {
+    "2026-12-14": {
+      "pausas": [
+        {
+          "quando": "2026-12-14T05:33:37Z",
+          "motivo": "Erro da API do Instagram (500): An unknown error has occurred."
+        }
+      ]
+    }
+  }
+}
