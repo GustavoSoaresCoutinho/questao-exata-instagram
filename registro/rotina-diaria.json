@@ -1,5 +1,5 @@
 {
-  "proximo_story": 0,
+  "proximo_story": 10,
   "proximo_reel_story": 0,
   "dias": {
     "2026-12-14": {
@@ -8,7 +8,82 @@
           "quando": "2026-12-14T05:33:37Z",
           "motivo": "Erro da API do Instagram (500): An unknown error has occurred."
         }
-      ]
+      ],
+      "lote": [
+        "1-por-dentro-v2-01.jpg",
+        "1-por-dentro-v2-02.jpg",
+        "1-por-dentro-v2-03.jpg",
+        "1-por-dentro-v2-04.jpg",
+        "1-por-dentro-v2-05.jpg",
+        "1-por-dentro-v2-06.jpg",
+        "8-comentarios-01.jpg",
+        "8-comentarios-02.jpg",
+        "8-comentarios-03.jpg",
+        "8-comentarios-04.jpg"
+      ],
+      "reel": {
+        "video": "reels/reel-07-resumos-v1.mp4",
+        "legenda": "reels/legenda-reel-07-resumos.txt",
+        "tipo": "REELS"
+      },
+      "feitos": [
+        {
+          "item": "reels/reel-07-resumos-v1.mp4",
+          "id": "18001119126052766",
+          "quando": "2026-12-14T08:35:53Z"
+        },
+        {
+          "item": "1-por-dentro-v2-01.jpg",
+          "id": "18118765481139717",
+          "quando": "2026-12-14T08:37:32Z"
+        },
+        {
+          "item": "1-por-dentro-v2-02.jpg",
+          "id": "18083875655738379",
+          "quando": "2026-12-14T08:39:10Z"
+        },
+        {
+          "item": "1-por-dentro-v2-03.jpg",
+          "id": "18161844058521199",
+          "quando": "2026-12-14T08:40:49Z"
+        },
+        {
+          "item": "1-por-dentro-v2-04.jpg",
+          "id": "18355846453266349",
+          "quando": "2026-12-14T08:42:28Z"
+        },
+        {
+          "item": "1-por-dentro-v2-05.jpg",
+          "id": "18115468892232563",
+          "quando": "2026-12-14T08:44:06Z"
+        },
+        {
+          "item": "1-por-dentro-v2-06.jpg",
+          "id": "18141154204636371",
+          "quando": "2026-12-14T08:45:45Z"
+        },
+        {
+          "item": "8-comentarios-01.jpg",
+          "id": "18137166058768845",
+          "quando": "2026-12-14T08:47:24Z"
+        },
+        {
+          "item": "8-comentarios-02.jpg",
+          "id": "18132772910484420",
+          "quando": "2026-12-14T08:49:03Z"
+        },
+        {
+          "item": "8-comentarios-03.jpg",
+          "id": "18174603106467184",
+          "quando": "2026-12-14T08:50:41Z"
+        },
+        {
+          "item": "8-comentarios-04.jpg",
+          "id": "17884715805543421",
+          "quando": "2026-12-14T08:52:19Z"
+        }
+      ],
+      "concluido": true
     }
   }
 }
