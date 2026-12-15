@@ -1,5 +1,5 @@
 {
-  "proximo_story": 10,
+  "proximo_story": 20,
   "proximo_reel_story": 0,
   "dias": {
     "2026-12-14": {
@@ -81,6 +81,83 @@
           "item": "8-comentarios-04.jpg",
           "id": "17884715805543421",
           "quando": "2026-12-14T08:52:19Z"
+        }
+      ],
+      "concluido": true
+    },
+    "2026-12-15": {
+      "lote": [
+        "8-comentarios-05.jpg",
+        "8-comentarios-06.jpg",
+        "8-comentarios-07.jpg",
+        "8-comentarios-08.jpg",
+        "8-comentarios-09.jpg",
+        "8-comentarios-10.jpg",
+        "8-comentarios-11.jpg",
+        "8-comentarios-12.jpg",
+        "8-comentarios-13.jpg",
+        "8-comentarios-14.jpg"
+      ],
+      "reel": {
+        "video": "reels/reel-08-cartoes-v1.mp4",
+        "legenda": "reels/legenda-reel-08-cartoes.txt",
+        "tipo": "REELS"
+      },
+      "feitos": [
+        {
+          "item": "reels/reel-08-cartoes-v1.mp4",
+          "id": "17970913902209122",
+          "quando": "2026-12-15T11:59:09Z"
+        },
+        {
+          "item": "8-comentarios-05.jpg",
+          "id": "18108170402417292",
+          "quando": "2026-12-15T12:00:49Z"
+        },
+        {
+          "item": "8-comentarios-06.jpg",
+          "id": "18436642657147147",
+          "quando": "2026-12-15T12:02:27Z"
+        },
+        {
+          "item": "8-comentarios-07.jpg",
+          "id": "18120440921126503",
+          "quando": "2026-12-15T12:04:06Z"
+        },
+        {
+          "item": "8-comentarios-08.jpg",
+          "id": "18071372075649381",
+          "quando": "2026-12-15T12:05:44Z"
+        },
+        {
+          "item": "8-comentarios-09.jpg",
+          "id": "18119947604467956",
+          "quando": "2026-12-15T12:07:23Z"
+        },
+        {
+          "item": "8-comentarios-10.jpg",
+          "id": "18119046947168100",
+          "quando": "2026-12-15T12:09:01Z"
+        },
+        {
+          "item": "8-comentarios-11.jpg",
+          "id": "18139376986671802",
+          "quando": "2026-12-15T12:10:41Z"
+        },
+        {
+          "item": "8-comentarios-12.jpg",
+          "id": "17947103994380519",
+          "quando": "2026-12-15T12:12:20Z"
+        },
+        {
+          "item": "8-comentarios-13.jpg",
+          "id": "17906734650378704",
+          "quando": "2026-12-15T12:13:58Z"
+        },
+        {
+          "item": "8-comentarios-14.jpg",
+          "id": "17955630525053825",
+          "quando": "2026-12-15T12:15:37Z"
         }
       ],
       "concluido": true
