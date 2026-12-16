@@ -34,7 +34,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
+      # Sempre a versão mais nova do main (não a do horário agendado): se uma tentativa
+      # ficou na fila, ela precisa ver o registro que a anterior acabou de gravar,
+      # senão publica tudo de novo (aconteceu em 15/12/2026).
       - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Pegar o registro mais recente
+        run: git pull --ff-only origin main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -43,7 +50,7 @@ jobs:
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           MODO: ${{ github.event_name == 'workflow_dispatch' && inputs.modo || 'publicar' }}
-        run: python rotina_diaria.py "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}" "$MODO"
+        run: python rotina_diaria.py "https://raw.githubusercontent.com/${{ github.repository }}/$(git rev-parse HEAD)" "$MODO"
       - name: Anotar o que saiu
         if: always()
         run: |
