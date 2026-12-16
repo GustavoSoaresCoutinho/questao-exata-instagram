@@ -161,6 +161,14 @@
         }
       ],
       "concluido": true
+    },
+    "2026-12-16": {
+      "pausas": [
+        {
+          "quando": "2026-12-16T07:21:25Z",
+          "motivo": "Erro da API do Instagram (400): API access blocked."
+        }
+      ]
     }
   }
 }
