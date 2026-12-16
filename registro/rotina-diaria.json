@@ -183,6 +183,10 @@
         {
           "quando": "2026-12-16T08:00:14Z",
           "motivo": "Erro da API do Instagram (400): API access blocked."
+        },
+        {
+          "quando": "2026-12-16T08:09:28Z",
+          "motivo": "Erro da API do Instagram (400): API access blocked."
         }
       ]
     }
