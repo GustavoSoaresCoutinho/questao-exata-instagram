@@ -87,6 +87,10 @@ def main(base, teste=False):
             if not os.path.exists(f):
                 raise SystemExit(f"Falta o arquivo {f}")
     print(f"Hoje (Brasília): {hoje} | ativo: {plano.get('ativo')} | começa em {plano.get('comecar_em')}")
+    if not plano.get("ativo") and not teste:
+        # pausada: não chama a API da Meta (nem para conferir o perfil)
+        print("Desligado (ativo: false). Nada publicado e a API não foi chamada.")
+        return
 
     reg = P.ler_json(REG, {"proximo_story": 0, "proximo_reel_story": 0, "dias": {}})
     dia = reg["dias"].get(hoje, {})

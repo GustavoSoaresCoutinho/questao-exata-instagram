@@ -1,6 +1,6 @@
 {
  "_explicacao": "Rotina diária: 1 Reel + 10 stories dos destaques por dia. Primeiro sai cada Reel novo (um por dia, no feed). Quando acabarem, todo dia 1 Reel já publicado vai para os stories, em ciclo. Os stories dos destaques saem 10 por dia, na ordem, e depois do 49º voltam ao primeiro. Antes de publicar, confere se o perfil está normal pela API; se não estiver, não publica nada no dia. Para desligar, troque ativo para false.",
- "ativo": true,
+ "ativo": false,
  "comecar_em": "2026-12-14",
  "stories_por_dia": 10,
  "reels_novos": [
